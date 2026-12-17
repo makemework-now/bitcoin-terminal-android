@@ -1,5 +1,5 @@
 package com.bitcointerminal.widget;
-import android.app.*;import android.appwidget.*;import android.content.*;import android.graphics.*;import android.view.View;import android.widget.RemoteViews;import androidx.work.*;import org.json.*;import java.net.*;import java.io.*;import java.util.*;import java.text.*;
+import android.net.Uri;import android.app.*;import android.appwidget.*;import android.content.*;import android.graphics.*;import android.view.View;import android.widget.RemoteViews;import androidx.work.*;import org.json.*;import java.net.*;import java.io.*;import java.util.*;import java.text.*;
 public class PriceWorker extends Worker {
 public PriceWorker(Context c,WorkerParameters p){super(c,p);}
 static String get(String u)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(u).openConnection();c.setConnectTimeout(8000);c.setReadTimeout(8000);try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");}finally{c.disconnect();}}
